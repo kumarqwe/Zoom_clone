@@ -8,7 +8,7 @@ export const register = async (req,res) => {
         const existingUser = username.findOne({username});
         if(existingUser)
         {
-            res.status(httpStatus.FOUND).json({"message":"User already exits"});
+            return res.status(httpStatus.FOUND).json({"message":"User already exits"});
         }
         const hashedPassword = await bcrypt.hash(password, 10);
         const newUser = new User({
