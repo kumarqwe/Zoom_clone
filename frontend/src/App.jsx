@@ -1,12 +1,17 @@
 import './App.css'
 import LandingPage from './pages/landing'
-
+import { BrowserRouter, Routes,Route} from  "react-router-dom";
 function App() {
   
 
   return (
     <>
-      <LandingPage/>
+    <BrowserRouter>
+      <Routes>
+        <Route path="" element={<LandingPage/>}>
+        </Route>
+      </Routes>
+    </BrowserRouter>
     </>
   )
 }
