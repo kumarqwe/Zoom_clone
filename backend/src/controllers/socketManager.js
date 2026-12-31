@@ -15,6 +15,9 @@ export const connectToSocket = (server) => {
     });
     
     io.on("connection", (socket) => {
+        
+        console.log("Somethig connected");
+
 
         socket.on("join-call", (path) => {
 
