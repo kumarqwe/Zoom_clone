@@ -1,6 +1,10 @@
-import React from "react";
-import "../styles/VideoMeet.css";
-import { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
+import io from "socket.io-client";
+import { TextField } from "@mui/material";
+import { Button } from "@mui/material";
+import { Input } from "@mui/base";
+import VideocamIcon from 
+import styles from "../styles/videoComponent.module.css"
 
 const server_url = "http://localhost:8000";
 
@@ -320,16 +324,30 @@ export default function VideoMeet() {
 <div>
     <video ref={localVideoRef} autoPlay muted></video>
 </div>
-            </div> : <>
-               
-               <video ref={localVideoRef} autoPlay muted></video>
+            </div> :
+               <div className={styles.meetVideoContainer}>
+                <div className={styles.buttonContainers}>
+                    <IconButton>
+                        {(video===true) ? <VideocamIcon /> : <VideocamOffIcon />}
+                    </IconButton>
+                </div>
+               <video ref={localVideoRef} className={styles.meetUserVideo} autoPlay muted></video>
 
                {videos.map((video)=> (
-                    <div key={video.socketId}>
-
+                    <div className={styles.conferenceView} key={video.socketId}>
+                             <h2>{video.socketId}</h2>
+                             <video 
+                             data-socket={video.socketId}
+                             ref={ref => {
+                                if(ref && video.stream) {
+                                    ref.srcObject = video.stream;
+                                }
+                             }}
+                             autoPlay
+                             ></video>
                     </div>               
                 ))}
-            </>
+                </div>
             }
         </div>
     )
