@@ -3,8 +3,14 @@ import io from "socket.io-client";
 import { TextField } from "@mui/material";
 import { Button } from "@mui/material";
 import { Input } from "@mui/base";
-import VideocamIcon from 
-import styles from "../styles/videoComponent.module.css"
+import VideocamIcon from "@mui/icons-material/Videocam";
+import VideocamOffIcon from "@mui/icons-material/VideocamOff";
+import MicIcon from "@mui/icons-material/Mic";
+import MicOffIcon from "@mui/icons-material/MicOff";
+import ScreenShareIcon from "@mui/icons-material/ScreenShare";
+import StopScreenShareIcon from "@mui/icons-material/StopScreenShare";
+import ChatIcon from "@mui/icons-material/Chat"
+import styles from "../styles/videoComponent.module.css";
 
 const server_url = "http://localhost:8000";
 
@@ -312,6 +318,14 @@ export default function VideoMeet() {
         setAskForUsername(false);
         getMedia();
     }
+
+    let handleVideo = () => {
+        setVideo(!video);
+    }
+
+    let handleAudio = () => {
+        setAudio(!audio);
+    }
     return (
         <div>
             
@@ -327,14 +341,31 @@ export default function VideoMeet() {
             </div> :
                <div className={styles.meetVideoContainer}>
                 <div className={styles.buttonContainers}>
-                    <IconButton>
+                    <IconButton onclick={handleVideo}style={{color: "white"}}>
                         {(video===true) ? <VideocamIcon /> : <VideocamOffIcon />}
                     </IconButton>
+                    <IconButton style={{color: "red"}}>
+                        <CallEndIcon />
+                    </IconButton>
+                    <IconButton onclick={handleAudio} style={{color: "white"}}>
+                        {audio === true ? <MicIcon /> : <MicOffIcon />}
+                    </IconButton>
+                    {screenAvailable === true ? 
+                    <IconButton style={{color: "white"}}>
+                        {audio === true ? <ScreenShareIcon /> : <StopScreenShareIcon />}
+                    </IconButton> : <></> }
+
+                    <Badge badgeContent={newMessages} max={999} color="secondary">
+                        <IconButton style={{ color: "white"}}>
+                            <ChatIcon/>
+                        </IconButton>
+                    </Badge>
+                    
                 </div>
                <video ref={localVideoRef} className={styles.meetUserVideo} autoPlay muted></video>
-
+               <div className={styles.conferenceView}>
                {videos.map((video)=> (
-                    <div className={styles.conferenceView} key={video.socketId}>
+                    <div  key={video.socketId}>
                              <h2>{video.socketId}</h2>
                              <video 
                              data-socket={video.socketId}
@@ -347,6 +378,7 @@ export default function VideoMeet() {
                              ></video>
                     </div>               
                 ))}
+                </div>
                 </div>
             }
         </div>
